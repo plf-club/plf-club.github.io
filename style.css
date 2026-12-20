@@ -239,4 +239,8 @@ dialog .photo{aspect-ratio:2/1;clear:both;margin:0 0 22px}dialog .close+div>.pho
 .print-links{display:flex;flex-wrap:wrap;gap:20px}
 @media(max-width:860px){.pack-cards{grid-template-columns:1fr 1fr;gap:16px}.pack-pile{min-height:clamp(290px,80vw,560px)}.pack-sheets{gap:16px}}
 @media(max-width:600px){.pack-cards figcaption,.pack-sheets figcaption{font-size:20px;padding-inline:4px}}
+/* 15. Textes plus longs (pages traduites par le navigateur) : rien ne doit élargir la page */
+h1,h2,h3,p,span,figcaption,button,a,li{overflow-wrap:break-word}
+.hero>*,.bench>*,.collections>*,.story-grid>*,.ideas>*,.say>*,.pack-cards>*,.pack-sheets>*,.section-heading>*{min-width:0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.collections,.ideas,.pack-cards,.pack-sheets{grid-template-columns:repeat(2,minmax(0,1fr))}.bench,.say{grid-template-columns:minmax(0,1fr)}h1,h2,h3,.collection span,.idea span{hyphens:auto}.glitter{hyphens:manual}.button{text-align:center;max-width:100%}}
 @media print{@page{margin:12mm}body{background:#fff}body>*:not(#printCard){display:none!important}#printCard{display:block;width:178mm;height:auto}}
