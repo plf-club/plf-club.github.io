@@ -10,7 +10,7 @@ const tally = name => { let n = 0; const go = () => { if (window.goatcounter && 
 if (location.hostname === 'plf-club.github.io') {
   const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://plf-club.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.head.append(s);
   const pin = new URLSearchParams(location.search).get('pin'); if (/^\d{2}$/.test(pin || '')) tally('pin-' + pin);
-  document.addEventListener('click', e => { const b = e.target.closest('[data-dl],#cardSave,#cardPrint'); if (b) tally(b.dataset.dl ? 'download-pack-' + b.dataset.dl : b.id === 'cardSave' ? 'save-card' : 'print-card'); });
+  document.addEventListener('click', e => { const o = e.target.closest('.occasions [data-preset],[data-lang]'); if (o) tally(o.dataset.lang ? 'lang-' + o.dataset.lang : 'occasion-' + o.dataset.preset); const b = e.target.closest('[data-dl],#cardSave,#cardPrint'); if (b) tally(b.dataset.dl ? 'download-pack-' + b.dataset.dl : b.id === 'cardSave' ? 'save-card' : 'print-card'); });
 }
 
 /* ---------- 1. Stickers en feutrine ----------
@@ -110,6 +110,9 @@ if (!calm) {
   document.addEventListener('click', e => { const b = e.target.closest('.button'); if (b && e.clientX) burst(e.clientX, e.clientY, 40); });
 }
 
+/* ---------- Boutons « voir plus » ---------- */
+document.addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (!b) return; document.querySelectorAll(b.dataset.more + ' [hidden]').forEach(x => { x.hidden = false; }); b.remove(); });
+
 /* ---------- 3. Stickers du hero à déplacer ---------- */
 document.querySelectorAll('.loose').forEach(el => {
   let ox, oy, x = 0, y = 0;
@@ -127,6 +130,46 @@ if (env && !calm && 'IntersectionObserver' in window) {
   env.classList.add('sealed');
   new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { env.classList.remove('sealed'); o.disconnect(); } }, { threshold: .45 }).observe(env);
 }
+
+/* ---------- Le manège d'idées (accueil) ---------- */
+const ride = document.querySelector('.ride');
+if (ride) {
+  const roof = ride.querySelector('.roof'), floor = ride.querySelector('.floor'), ring = ride.querySelector('.ring'), cards = [...ring.querySelectorAll('.pola')], riders = [...ring.querySelectorAll('.rider')];
+  const NS = 'http://www.w3.org/2000/svg', el = (p, n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; }, N = 20, TAU = Math.PI * 2;
+  const panels = Array.from({ length: N }, (_, i) => el(roof, 'path', { fill: i % 2 ? '#fff6f8' : ['#f7a9c4', '#e8568a'][(i / 2) % 2] }));
+  const bulbs = Array.from({ length: N }, (_, i) => el(roof, 'circle', { r: 7, class: 'bulb b' + i % 2 }));
+  el(roof, 'circle', { cx: 380, cy: 24, r: 15, fill: G }); el(roof, 'circle', { cx: 375, cy: 19, r: 5, fill: '#fff6d8' });
+  el(floor, 'ellipse', { cx: 380, cy: 84, rx: 366, ry: 62, fill: '#e58bab' }); el(floor, 'ellipse', { cx: 380, cy: 66, rx: 366, ry: 62, fill: '#fff' }); el(floor, 'ellipse', { cx: 380, cy: 66, rx: 340, ry: 53, fill: '#fde0e9' });
+  const studs = Array.from({ length: N }, () => el(floor, 'circle', { r: 6, fill: '#fff6d8' }));
+  let ang = .35, vel = calm ? 0 : .9, base = calm ? 0 : .32, last = 0, on = false, drag = null, goal = null, moved = 0;
+  const place = t => {
+    const w = ride.clientWidth, small = w < 620, rad = small ? w * .36 : Math.min(330, w * .36), cw = cards[0].offsetWidth, top = roof.getBoundingClientRect().height * .74, mid = ride.clientHeight * (small ? .53 : .565);
+    cards.forEach((c, i) => { const a = ang + i * TAU / 6, s = Math.sin(a), z = Math.cos(a), k = .56 + .22 * (z + 1), y = mid - (1 - z) * (small ? 15 : 24) + (calm ? 0 : Math.sin(t * 1.9 + i * 2.1) * 7);
+      c.style.transform = `translate(-50%,-50%) translate(${(w / 2 + s * rad).toFixed(1)}px,${y.toFixed(1)}px) perspective(900px) rotateY(${(s * 24).toFixed(1)}deg) scale(${k.toFixed(3)})`; c.style.zIndex = Math.round(z * 100) + 110;
+      c.style.setProperty('--veil', ((1 - z) * .3).toFixed(2)); c.style.setProperty('--rope', Math.max(0, (y - c.offsetHeight / 2 * k - top) / k).toFixed(0) + 'px'); });
+    riders.forEach((c, i) => { const a = ang + (i + .5) * TAU / 6, s = Math.sin(a), z = Math.cos(a), k = .6 + .2 * (z + 1), y = mid + cw * (small ? .62 : .55) - (1 - z) * 30 + (calm ? 0 : Math.sin(t * 2.6 + i * 1.7) * 13); c.style.transform = `translate(-50%,-50%) translate(${(w / 2 + s * rad * 1.16).toFixed(1)}px,${y.toFixed(1)}px) scale(${k.toFixed(3)})`; c.style.zIndex = Math.round(z * 100) + 108; });
+    for (let i = 0; i < N; i++) { const a0 = ang * 1 + i * TAU / N, a1 = a0 + TAU / N, mz = Math.cos((a0 + a1) / 2), x0 = 380 + 366 * Math.sin(a0), x1 = 380 + 366 * Math.sin(a1), y0 = 150 + 26 * Math.cos(a0), y1 = 150 + 26 * Math.cos(a1), vis = mz > -.12;
+      panels[i].style.display = vis ? '' : 'none'; if (vis) panels[i].setAttribute('d', `M380 28L${x0.toFixed(1)} ${y0.toFixed(1)}Q${((x0 + x1) / 2).toFixed(1)} ${((y0 + y1) / 2 + 58).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}Z`);
+      const f = Math.cos(a0) > -.05; bulbs[i].style.display = studs[i].style.display = f ? '' : 'none'; if (f) { bulbs[i].setAttribute('cx', x0); bulbs[i].setAttribute('cy', y0); studs[i].setAttribute('cx', x0); studs[i].setAttribute('cy', 76 + 62 * Math.cos(a0)); } }
+  };
+  const turn = now => { if (!on) return; const dt = Math.min(.04, (now - last) / 1000); last = now;
+    if (goal !== null) { const d = goal - ang; ang += d * Math.min(1, dt * 6); if (Math.abs(d) < .01) { goal = null; vel = 0; } }
+    else if (!drag) { vel += (base - vel) * Math.min(1, dt * 1.1); ang += vel * dt; }
+    place(now / 1000); requestAnimationFrame(turn); };
+  const start = () => { if (on) return; on = true; last = performance.now(); requestAnimationFrame(turn); };
+  place(0); addEventListener('resize', () => place(0));
+  if ('IntersectionObserver' in window) { let first = true; new IntersectionObserver(en => { if (en[0].isIntersecting) { if (first) { first = false; vel = calm ? 0 : 5; if (!calm) setTimeout(() => burstAt(roof, 80, 560), 300); } start(); } else on = false; }, { threshold: .2 }).observe(ride); } else start();
+  ring.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, t: e.timeStamp }; moved = 0; goal = null; });
+  addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, d = dx / (ride.clientWidth * .36); moved += Math.abs(dx); ang += d; vel = Math.max(-9, Math.min(9, d / Math.max(.008, (e.timeStamp - drag.t) / 1000))); drag = { x: e.clientX, t: e.timeStamp }; });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { drag = null; }));
+  ring.addEventListener('click', e => { const c = e.target.closest('.pola'); if (!c) return; if (moved > 8) return e.preventDefault(); const a = ang + cards.indexOf(c) * TAU / 6; if (Math.cos(a) < .8) { e.preventDefault(); goal = ang - Math.atan2(Math.sin(a), Math.cos(a)); } });
+  cards.forEach((c, i) => c.addEventListener('focus', () => { if (c.matches(':focus-visible')) { const a = ang + i * TAU / 6; goal = ang - Math.atan2(Math.sin(a), Math.cos(a)); } }));
+  document.querySelector('#hopOn').addEventListener('click', e => { if (calm || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); if (document.querySelector('.stage')) return;
+    try { sessionStorage.setItem('plf-hop', '1'); } catch {} goal = null; vel = 9; base = 14; tally('open-inspiration'); burstAt(ride, 110, 760);
+    setTimeout(() => { const s = document.createElement('div'); s.className = 'stage in'; s.innerHTML = '<i class="sheet"></i>'; document.body.append(s); }, 550); setTimeout(() => { location.href = 'inspiration.html'; }, 1200); });
+}
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+document.querySelectorAll('.stage.out').forEach(s => setTimeout(() => s.remove(), 1500));
 
 /* ---------- 5. La table de craft ---------- */
 const card = document.querySelector('#card');
@@ -162,17 +205,21 @@ function draw(text) {
   for (const s of items) if (s.f) for (const f of s.f) { c.fillStyle = f[4]; fleck(c, f[0], f[1], f[2], f[3], f[5]); }
 }
 let queued = false; const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
-const TRAY = ($('#stickerTray').dataset.set || 'bow,heart,cherry,daisy,button,star,spool,scissors,letter,berry').split(',');
+const now = new Date(), xmas = now.getMonth() === 10 || (now.getMonth() === 11 && now.getDate() <= 26); // Noël : en novembre et décembre seulement
+let TRAY = ($('#stickerTray').dataset.set || 'bow,heart,cherry,daisy,button,star,spool,scissors,letter,berry').split(',');
 Object.keys(STICKERS).forEach(k => {
   const i = new Image(); i.onload = () => { imgs[k] = i; redraw(); }; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(k));
 });
+const SHOW = +$('#stickerTray').dataset.show || 99;
+if (xmas && SHOW < 99) { const f = ['bow', 'cherry', 'heart', 'teddy', 'star', 'tree', 'snowman', 'ginger', 'cane', 'gift']; TRAY = [...f, ...TRAY.filter(k => !f.includes(k))]; }
 TRAY.forEach((k, i) => {
   const b = document.createElement('button'); b.type = 'button'; b.innerHTML = svg(k); b.setAttribute('aria-label', window.PLFLANG === 'fr' ? 'Ajouter le sticker ' + (i + 1) : 'Add ' + STICKERS[k].name.toLowerCase());
   b.addEventListener('click', () => { setJar(''); const spots = [[190, 190], [1010, 190], [190, 650], [1010, 650], [370, 200], [830, 665], [600, 690], [830, 180]]; const q = spots[items.filter(s => s.k).length % 8];
     const s = { k, x: q[0] + Math.random() * 60 - 30, y: q[1] + Math.random() * 40 - 20, a: Math.random() * .5 - .25, s: 210 }; items.push(s); picked = s; redraw();
     const r = card.getBoundingClientRect(); burst(r.left + s.x / W * r.width, r.top + s.y / Hh * r.height, 18, 200); });
-  $('#stickerTray').append(b);
+  b.hidden = i >= SHOW; $('#stickerTray').append(b);
 });
+if (TRAY.length > SHOW) { const b = document.createElement('button'); b.type = 'button'; b.className = 'plain'; b.dataset.more = '#stickerTray'; b.textContent = (window.PLFT || (x => x))('More stickers'); $('#stickerTray').after(b); }
 const JARS = { rasp: [R, '#cf3a6a', '#8d1a3d', '#f7a9c4'], pink: ['#f08db0', '#f7a9c4', '#fff', H], gold: [G, '#f6d58a', '#c48f35', '#fffbe8'] };
 function setJar(k) { jar = jar === k ? '' : k; card.classList.toggle('sprinkling', !!jar); document.querySelectorAll('[data-jar]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jar === jar))); }
 document.querySelectorAll('[data-jar]').forEach(b => b.addEventListener('click', () => setJar(b.dataset.jar)));
@@ -226,7 +273,6 @@ const PRESETS = {
 };
 function load(name) { const [p, m0, it] = PRESETS[name](), m = T(m0); paper = p; items = it; picked = null; setJar(''); $('#cardText').value = m; document.querySelectorAll('.occasions button').forEach(x => { x.classList.toggle('active', x.dataset.preset === name); x.setAttribute('aria-pressed', String(x.dataset.preset === name)); }); document.querySelectorAll('button[data-paper]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.paper === p))); draw(); }
 PLF.load = load;
-const now = new Date(), xmas = now.getMonth() === 10 || (now.getMonth() === 11 && now.getDate() <= 26); // Noël : visible en novembre et décembre seulement
 document.querySelectorAll('[data-season]').forEach(b => { b.hidden = (b.dataset.season === 'xmas') !== xmas; });
 /* En français, les vignettes des modèles sont redessinées avec leur message traduit */
 const thumbs = () => { const k0 = [c, paper, items]; document.querySelectorAll('.idea[data-preset]').forEach(b => { const o = document.createElement('canvas'), [p, m, it] = PRESETS[b.dataset.preset](); o.width = 900; o.height = 630; c = o.getContext('2d'); c.scale(.75, .75); paper = p; items = it; draw(T(m)); b.querySelector('img').src = o.toDataURL('image/jpeg', .88); }); [c, paper, items] = k0; draw(); };
