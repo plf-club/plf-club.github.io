@@ -7,7 +7,9 @@ Ce site est autonome, en HTML/CSS/JavaScript : pas besoin de Node.js, de base de
 3. Pour héberger, téléverser le contenu du dossier décompressé dans le répertoire web de l'hébergeur (souvent public_html). Le fichier index.html doit être à la racine du site.
 4. Si l'hébergeur attend un framework ou une configuration de build, choisir un déploiement statique sans commande de build.
 
-Modifier index.html pour la page d'accueil, style.css pour la direction artistique, app.js pour les filtres et les guides affichés, craft.js pour les paillettes, les stickers, l'enveloppe et la table de craft (carte à décorer). Les pages guides/ contiennent en plus des articles individuels pour Pinterest : mettre à jour les deux sources lors d'une modification éditoriale.
-Les fichiers assets/ contiennent tous les visuels et les polices libres avec leurs licences.
+Modifier index.html pour la page d'accueil, style.css pour la direction artistique, app.js pour les filtres et les guides affichés, craft.js pour les paillettes, les stickers, l'enveloppe et la table de craft (carte à décorer). Les pages guide-….html contiennent en plus des articles individuels pour Pinterest : mettre à jour les deux sources lors d'une modification éditoriale.
+Le dossier contient aussi tous les visuels et les polices libres avec leurs licences.
 Les photos sont des illustrations générées, non des fiches de produits. Aucun lien affilié n'est intégré à ce stade. Avant publication publique, vérifier les mentions légales et les disclosures adaptés au site et à l'activité.
 Pour retirer la table de craft : supprimer la section id="craft" et le lien « Craft table » dans index.html. Les paillettes et animations se coupent toutes seules chez les visiteurs qui ont demandé moins d'animations sur leur appareil.
+
+Version à plat pour GitHub : aucun sous-dossier. Pour mettre le site à jour, sélectionner tous les fichiers et les glisser sur la page d'envoi du dépôt.
