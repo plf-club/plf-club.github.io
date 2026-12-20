@@ -1,6 +1,6 @@
 /* PLF Club : anglais / français. Anglais par défaut ; le choix est gardé dans le navigateur. */
 (() => {
-let saved = null; try { saved = localStorage.getItem('plf-lang'); } catch {}
+let saved = null; try { saved = localStorage.getItem('plf-langue'); } catch {}
 const LANG = saved === 'fr' ? 'fr' : 'en';
 const FR = {
 /* en-tête, pied de page */
@@ -37,6 +37,6 @@ TR(document.body);
 const t = document.querySelector('#cardText'); if (t) t.value = T(t.value);
 const b = document.createElement('div'); b.className = 'lang notranslate'; b.setAttribute('translate', 'no'); b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Language');
 b.innerHTML = ['fr', 'en'].map(l => `<button type="button" lang="${l}" data-lang="${l}" aria-pressed="${l === LANG}" aria-label="${l === 'fr' ? 'Français' : 'English'}">${l.toUpperCase()}</button>`).join('');
-b.addEventListener('click', e => { const l = e.target.dataset.lang; if (!l || l === LANG) return; try { localStorage.setItem('plf-lang', l); } catch {} setTimeout(() => location.reload(), 250); });
+b.addEventListener('click', e => { const l = e.target.dataset.lang; if (!l || l === LANG) return; try { localStorage.setItem('plf-langue', l); } catch {} setTimeout(() => location.reload(), 250); });
 document.querySelector('.topline').append(b);
 })();

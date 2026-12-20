@@ -288,4 +288,13 @@ h1,h2,h3,p,span,figcaption,button,a,li{overflow-wrap:break-word}
 .stage.in .sheet{animation:sheetIn .6s cubic-bezier(.5,0,.2,1) both}.stage.out .sheet{animation:sheetOut .8s .2s cubic-bezier(.6,0,.3,1) both}@keyframes sheetIn{from{transform:translateY(106%)}}@keyframes sheetOut{to{transform:translateY(-106%)}}
 .ideas-page h1{font-size:clamp(40px,5.6vw,78px)}.ideas-page .section-heading{margin-bottom:40px}.ideas-page .section-heading>p{margin-top:16px}.fair .section-heading{margin-bottom:14px}.fair .print-links{justify-content:center}.ideas-page .idea-links{gap:44px 30px}.idea-link p{margin:6px 0 0}
 @media(max-width:620px){.ride{height:490px;margin-inline:-8px}.pola{width:250px;padding:9px 9px 11px}.pola span{font-size:17px;padding-top:10px}.rider{width:66px}.pole{width:28px;top:70px;bottom:50px}}
+/* 15. Fonds unis : rose franc, crème, rose clair */
+.soft .topline,.guide-body .topline{background:url('glitter-rasp.webp') center/230px;color:#fff;text-shadow:0 1px 3px #5c1230,0 0 8px #5c1230}
+.soft .table,.soft .maker,.soft .pack-hero,.guide-body{--bg:#f8b9cd;--eye:#fff9f3;background:#f8b9cd}
+.soft .choose,.soft .printing,.soft .quiet:not(.tint){--bg:#fff9f3;--eye:#f4a3bf;background:#fff9f3}
+.soft .edit,.soft .quiet.tint{--bg:#fbd3df;--eye:#fff9f3;background:#fbd3df}
+.soft .maker .section-heading>p{background:#fffaf6;color:var(--deep);padding:14px 20px;border-radius:10px;box-shadow:0 6px 14px #731a381f}
+.soft .tray{box-shadow:0 10px 24px #731a3826}
+.soft .card-wrap{filter:drop-shadow(0 12px 14px #731a3840)}
+.soft .pack-hero .hand-note{background:#fffaf6;border-radius:10px;padding:8px 16px;width:fit-content;max-width:100%}
 @media print{@page{margin:12mm}body{background:#fff}body>*:not(#printCard){display:none!important}#printCard{display:block;width:178mm;height:auto}}
