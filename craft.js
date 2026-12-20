@@ -24,6 +24,16 @@ const STICKERS = {
   scissors: { name: 'Scissors', cut: '<circle cx="30" cy="74" r="15"/><circle cx="70" cy="74" r="15"/><path d="M27 10l31 54-10 6ZM73 10 42 64l10 6Z"/>',
     art: `<path d="M27 10 59 62l-10 7Z" fill="#cdbfc8"/><path d="M73 10 41 62l10 7Z" fill="#e6dce3"/><circle cx="30" cy="74" r="11" fill="none" stroke="${H}" stroke-width="8"/><circle cx="70" cy="74" r="11" fill="none" stroke="${H}" stroke-width="8"/><circle cx="50" cy="52" r="3.4" fill="${G}"/>` },
   letter: { name: 'Love letter', cut: '<rect x="12" y="24" width="76" height="54" rx="5"/>', art: `<rect x="12" y="24" width="76" height="54" rx="5" fill="${P}"/><path d="M12 76 42 49M88 76 58 49" stroke="${H}" stroke-width="2"/><path d="M13 27 50 58l37-31Z" fill="${B}" stroke="${H}" stroke-width="2" stroke-linejoin="round"/><g transform="translate(36 42) scale(.28)"><path d="${heartD}" fill="${R}"/></g>` },
+  rose: { name: 'Rose', cut: '<circle cx="50" cy="33" r="25"/><path d="M47 50h6v42h-6Z"/><path d="M52 78c4-16 16-20 27-18-1 12-12 21-27 18ZM48 70c-4-13-14-17-24-15 1 11 11 18 24 15Z"/>',
+    art: `<path d="M50 54v37" stroke="${L}" stroke-width="5" stroke-linecap="round"/><path d="M52 78c4-16 16-20 27-18-1 12-12 21-27 18ZM48 70c-4-13-14-17-24-15 1 11 11 18 24 15Z" fill="${L}"/><circle cx="50" cy="33" r="25" fill="${R}"/><path d="M27 26c4 22 20 32 23 32s19-10 23-32c-8 6-15 7-23 7s-15-1-23-7Z" fill="#c22a4c"/><path d="M50 33c-8 0-13-5-12-11 1-5 8-8 14-6 6 1 9 7 6 11-2 3-8 3-9 0" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/>` },
+  arrow: { name: 'Heart with arrow', cut: `<path d="${heartD}"/><path d="M6 78 84 18l10-9-3 16-9 2L14 86Z"/><path d="M4 74l12-2 2 14-10 6-2-8Z"/>`,
+    art: `<path d="M12 82 88 15" stroke="${G}" stroke-width="5" stroke-linecap="round"/><path d="${heartD}" fill="${R}"/>` + st('M50 76C27 59 20 46 20 36c0-9 6-14 13-14 8 0 13 5 17 14 4-9 9-14 17-14 7 0 13 5 13 14 0 10-7 23-30 40Z', B) + `<path d="M12 82l16-14" stroke="${G}" stroke-width="5" stroke-linecap="round"/><path d="M95 9 78 14l12 12Z" fill="${G}"/><path d="M5 75l11-3M9 81l11-3M13 90l9-11" stroke="${H}" stroke-width="3.6" stroke-linecap="round"/>` },
+  choc: { name: 'Box of chocolates', cut: `<path d="${heartD}"/>`, art: `<path d="${heartD}" fill="${R}" stroke="${R}" stroke-width="6" stroke-linejoin="round"/><path d="${heartD}" fill="${B}" transform="translate(5 4.6) scale(.9)"/><g fill="#7a4230"><circle cx="31" cy="35" r="8.5"/><rect x="43" y="33" width="15" height="15" rx="3"/><circle cx="70" cy="35" r="8.5"/><circle cx="40" cy="57" r="8"/><circle cx="60" cy="57" r="8"/></g><path d="M50 68l5-5h-10Z" fill="#7a4230"/><g fill="none" stroke="${P}" stroke-width="2.4" stroke-linecap="round"><path d="M27 35c3-4 5 4 8 0M46 37l9 7M46 43l5 4M66 35c3-4 5 4 8 0M36 57h8M57 54l6 6"/></g>` },
+  candy: { name: 'Candy heart', cut: `<path d="${heartD}"/>`, art: `<path d="${heartD}" fill="#ffc9da"/><path d="${heartD}" fill="none" stroke="${P}" stroke-width="4"/><g stroke="${R}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M30 33l15 17M45 33 30 50"/><circle cx="64" cy="41.500" r="8.600"/></g>` },
+  cupcake: { name: 'Cupcake', cut: '<path d="M22 54h56l-9 34H31Z"/><path d="M20 56c-8-12 2-20 10-20 0-12 10-18 20-18s20 6 20 18c8 0 18 8 10 20Z"/><circle cx="50" cy="15" r="8"/>',
+    art: `<path d="M24 54h52l-8 33H32Z" fill="${H}"/><path d="M36 56l4 30M50 56v30M64 56l-4 30" stroke="${R}" stroke-width="2.6"/><path d="M20 56c-8-12 2-20 10-20 0-12 10-18 20-18s20 6 20 18c8 0 18 8 10 20Z" fill="${B}"/><path d="M27 46c12 5 34 5 46 0M35 32c9 4 21 4 30 0" stroke="${P}" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="50" cy="15" r="8" fill="${R}"/><g stroke-width="3" stroke-linecap="round"><path d="M33 41l3 2M58 26l3-1" stroke="${G}"/><path d="M64 41l-2 3M42 25l2 2" stroke="${R}"/></g>` },
+  teddy: { name: 'Teddy bear', cut: '<circle cx="27" cy="22" r="13"/><circle cx="73" cy="22" r="13"/><circle cx="50" cy="43" r="31"/><path d="M50 78 26 66v25ZM50 78l24-12v25Z"/>',
+    art: `<circle cx="27" cy="22" r="13" fill="#c98f66"/><circle cx="73" cy="22" r="13" fill="#c98f66"/><circle cx="27" cy="22" r="7" fill="${P}"/><circle cx="73" cy="22" r="7" fill="${P}"/><circle cx="50" cy="43" r="31" fill="#d9a47c"/><ellipse cx="50" cy="54" rx="14" ry="11" fill="#f8e4d2"/><circle cx="38" cy="39" r="3.600" fill="${D}"/><circle cx="62" cy="39" r="3.600" fill="${D}"/><path d="M45 49h10l-5 5Z" fill="${D}"/><path d="M50 54v3c-1 4-6 4-7 1M50 57c1 4 6 4 7 1" stroke="${D}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="30" cy="50" r="5" fill="${P}"/><circle cx="70" cy="50" r="5" fill="${P}"/><path d="M50 78 26 66v25ZM50 78l24-12v25Z" fill="${R}" stroke="${R}" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="78" r="6" fill="${H}"/>` },
   berry: { name: 'Strawberry', cut: '<path d="M50 90C28 78 16 56 20 42c3-12 16-16 30-10 14-6 27-2 30 10 4 14-8 36-30 48Z"/><path d="M50 36 28 30l14-6 8-14 8 14 14 6Z"/>',
     art: `<path d="M50 90C28 78 16 56 20 42c3-12 16-16 30-10 14-6 27-2 30 10 4 14-8 36-30 48Z" fill="#d8315c"/><g stroke="#ffd9a0" stroke-width="3" stroke-linecap="round"><path d="M33 48v3M50 52v3M67 48v3M41 63v3M59 63v3M50 75v3"/></g><path d="M50 42 28 31l15-6 7-15 7 15 15 6Z" fill="${L}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>` }
 };
@@ -100,13 +110,15 @@ if (env && !calm && 'IntersectionObserver' in window) {
 /* ---------- 5. La table de craft ---------- */
 const card = document.querySelector('#card');
 if (!card) return;
-const c = card.getContext('2d'), W = card.width, Hh = card.height, $ = s => document.querySelector(s);
-const imgs = {}; let paper = 'gingham', jar = '', items = [], log = [], held = null, picked = null, stroke = null;
+let c = card.getContext('2d'); const W = card.width, Hh = card.height, $ = s => document.querySelector(s);
+const imgs = {}; let paper = card.dataset.paper || 'gingham', jar = '', items = [], log = [], held = null, picked = null, stroke = null;
 const PAPERS = {
   gingham() { c.fillStyle = '#fff7f4'; c.fillRect(0, 0, W, Hh); c.fillStyle = 'rgba(232,86,138,.30)'; for (let x = 0; x < W; x += 80) c.fillRect(x, 0, 40, Hh); for (let y = 0; y < Hh; y += 80) c.fillRect(0, y, W, 40); },
   stripes() { c.fillStyle = M; c.fillRect(0, 0, W, Hh); c.fillStyle = '#f7b4ca'; for (let x = 0; x < W; x += 100) c.fillRect(x, 0, 50, Hh); },
   dots() { c.fillStyle = '#f6a3bf'; c.fillRect(0, 0, W, Hh); c.fillStyle = M; for (let y = 0, r = 0; y <= Hh + 60; y += 60, r++) for (let x = r % 2 ? 60 : 0; x <= W + 60; x += 120) { c.beginPath(); c.arc(x, y, 13, 0, 7); c.fill(); } },
   raspberry() { c.fillStyle = R; c.fillRect(0, 0, W, Hh); c.fillStyle = '#b83a60'; for (let y = 30, r = 0; y < Hh; y += 70, r++) for (let x = r % 2 ? 40 : 90; x < W; x += 100) { c.save(); c.translate(x, y); c.scale(.28, .28); c.translate(-50, -50); c.fill(new Path2D(heartD)); c.restore(); } },
+  hearts() { c.fillStyle = '#ffdbe6'; c.fillRect(0, 0, W, Hh); for (let y = 30, r = 0; y < Hh + 40; y += 84, r++) for (let x = r % 2 ? 20 : 75; x < W + 40; x += 110) { c.fillStyle = (r + Math.round(x / 110)) % 3 ? '#f7a9c4' : H; c.save(); c.translate(x, y); c.rotate(r % 2 ? -.2 : .2); c.scale(.42, .42); c.translate(-50, -50); c.fill(new Path2D(heartD)); c.restore(); } },
+  redgingham() { c.fillStyle = '#fff7f4'; c.fillRect(0, 0, W, Hh); c.fillStyle = 'rgba(190,32,66,.5)'; for (let x = 0; x < W; x += 80) c.fillRect(x, 0, 40, Hh); for (let y = 0; y < Hh; y += 80) c.fillRect(0, y, W, 40); },
   milk() { c.fillStyle = '#fffaf2'; c.fillRect(0, 0, W, Hh); c.strokeStyle = '#f3c3d2'; c.lineWidth = 2; for (let y = 60; y < Hh; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } }
 };
 function draw() {
@@ -127,8 +139,11 @@ function draw() {
   for (const s of items) if (s.f) for (const f of s.f) { c.fillStyle = f[4]; fleck(c, f[0], f[1], f[2], f[3], f[5]); }
 }
 let queued = false; const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+const TRAY = ($('#stickerTray').dataset.set || 'bow,heart,cherry,daisy,button,star,spool,scissors,letter,berry').split(',');
 Object.keys(STICKERS).forEach(k => {
   const i = new Image(); i.onload = () => { imgs[k] = i; redraw(); }; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(k));
+});
+TRAY.forEach(k => {
   const b = document.createElement('button'); b.type = 'button'; b.innerHTML = svg(k); b.setAttribute('aria-label', 'Add ' + STICKERS[k].name.toLowerCase());
   b.addEventListener('click', () => { setJar(''); const spots = [[190, 190], [1010, 190], [190, 650], [1010, 650], [370, 200], [830, 665], [600, 690], [830, 180]]; const q = spots[items.filter(s => s.k).length % 8];
     const s = { k, x: q[0] + Math.random() * 60 - 30, y: q[1] + Math.random() * 40 - 20, a: Math.random() * .5 - .25, s: 210 }; items.push(s); picked = s; redraw();
@@ -138,7 +153,7 @@ Object.keys(STICKERS).forEach(k => {
 const JARS = { rasp: [R, '#cf3a6a', '#8d1a3d', '#f7a9c4'], pink: ['#f08db0', '#f7a9c4', '#fff', H], gold: [G, '#f6d58a', '#c48f35', '#fffbe8'] };
 function setJar(k) { jar = jar === k ? '' : k; card.classList.toggle('sprinkling', !!jar); document.querySelectorAll('[data-jar]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jar === jar))); }
 document.querySelectorAll('[data-jar]').forEach(b => b.addEventListener('click', () => setJar(b.dataset.jar)));
-document.querySelectorAll('[data-paper]').forEach(b => b.addEventListener('click', () => { paper = b.dataset.paper; document.querySelectorAll('[data-paper]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); redraw(); }));
+document.querySelectorAll('button[data-paper]').forEach(b => b.addEventListener('click', () => { paper = b.dataset.paper; document.querySelectorAll('button[data-paper]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); redraw(); }));
 const at = e => { const r = card.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * Hh]; };
 function sprinkle(e) {
   const [x, y] = at(e);
@@ -163,8 +178,31 @@ card.addEventListener('keydown', e => {
 $('#cardText').addEventListener('input', redraw);
 $('#cardUndo').addEventListener('click', () => { items.pop(); redraw(); });
 $('#cardReset').addEventListener('click', () => { items = []; redraw(); });
-$('#cardSave').addEventListener('click', () => { draw(); card.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-plf-card.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); burstAt(card, 110, 560); }); });
+function big() { // version haute définition : 18 x 12,5 cm à 300 points par pouce
+  const b = document.createElement('canvas'), z = 1.75, keep = c; b.width = W * z; b.height = Hh * z; c = b.getContext('2d'); c.scale(z, z); draw(); c = keep; draw(); return b;
+}
+$('#cardSave').addEventListener('click', () => { big().toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-plf-card.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); burstAt(card, 110, 560); }); });
+/* Modèles prêts à modifier (page Saint-Valentin) */
+function dust(tints, n, seed) { // semis régulier d'un modèle : toujours le même
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, f = [];
+  for (let i = 0; i < n; i++) { const t = rnd(), e = rnd() ** 2 * 190, top = rnd() < .5; f.push([60 + t * (W - 120), top ? 40 + e : Hh - 40 - e, 2.5 + rnd() * 4, rnd() * 6, tints[rnd() * tints.length | 0], rnd() < .08]); }
+  return { f };
+}
+const s4 = (...a) => a.map(([k, x, y, r, s]) => ({ k, x, y, a: r, s }));
+const PRESETS = {
+  sweetheart: () => ['hearts', 'Be my Valentine?', [dust(JARS.gold, 260, 7), ...s4(['arrow', 600, 165, -.04, 270], ['rose', 200, 600, -.22, 270], ['candy', 1010, 230, .18, 200], ['letter', 985, 655, .12, 220], ['heart', 215, 215, -.2, 170])]],
+  galentine: () => ['stripes', 'Galentine, obviously', [dust(JARS.rasp, 200, 21), ...s4(['bow', 600, 165, .04, 280], ['cupcake', 205, 620, -.14, 250], ['cherry', 1000, 630, .16, 240], ['daisy', 210, 215, -.1, 190], ['candy', 1000, 215, .18, 190])]],
+  teddy: () => ['redgingham', 'Thanks for being you', [dust(JARS.gold, 160, 5), ...s4(['teddy', 600, 175, 0, 300], ['heart', 215, 230, -.22, 200], ['heart', 985, 230, .22, 200], ['daisy', 225, 640, -.1, 200], ['letter', 975, 650, .14, 230])]],
+  chocolate: () => ['raspberry', 'You make life prettier', [dust(JARS.pink, 300, 13), ...s4(['choc', 600, 170, -.05, 290], ['rose', 205, 600, -.24, 270], ['rose', 995, 600, .24, 270], ['star', 225, 210, -.2, 170], ['star', 975, 210, .2, 170])]]
+};
+function load(name) { const [p, m, it] = PRESETS[name](); paper = p; items = it; picked = null; setJar(''); $('#cardText').value = m; document.querySelectorAll('button[data-paper]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.paper === p))); draw(); }
+PLF.load = load;
+const show = () => { card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => burstAt(card, 50, 420), 500); };
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { load(b.dataset.preset); show(); }));
+document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { $('#cardText').value = b.dataset.say; draw(); show(); }));
+if ($('#cardPrint')) $('#cardPrint').addEventListener('click', async () => { const i = $('#printCard'); i.src = big().toDataURL('image/png'); await i.decode(); print(); });
 items = [{ k: 'bow', x: 600, y: 165, a: -.05, s: 270 }, { k: 'cherry', x: 215, y: 620, a: -.18, s: 235 }, { k: 'daisy', x: 1000, y: 240, a: .2, s: 200 }, { k: 'heart', x: 985, y: 640, a: .16, s: 200 }];
+if (card.dataset.start) load(card.dataset.start);
 if (document.fonts) document.fonts.load('700 100px Caveat').then(redraw);
 redraw();
 })();

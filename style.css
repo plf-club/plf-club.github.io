@@ -209,3 +209,23 @@ dialog .photo{aspect-ratio:2/1;clear:both;margin:0 0 22px}dialog .close+div>.pho
 
 /* 12 */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 13. Page Saint-Valentin */
+.topline a{text-decoration:underline;text-underline-offset:4px}
+.s-hearts{background:radial-gradient(circle at 30% 35%,#e8568a 0 5px,transparent 6px),radial-gradient(circle at 70% 65%,#f7a9c4 0 6px,transparent 7px),#ffdbe6}
+.s-redgingham{background:repeating-linear-gradient(90deg,#be204280 0 7px,transparent 7px 14px),repeating-linear-gradient(0deg,#be204280 0 7px,transparent 7px 14px),#fff}
+.maker{padding-top:54px}.maker h1{font-size:clamp(44px,6.2vw,92px);line-height:1.02}.maker .section-heading{align-items:center}
+.maker .section-heading>p{max-width:400px;font:400 20px/1.45 Jost,Arial,sans-serif;transform:none;background:var(--milk);padding:16px 20px;outline:2px dashed var(--gum);outline-offset:-7px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.idea{border:0;background:#fffdfb;padding:12px 12px 16px;text-align:left;position:relative;box-shadow:0 8px 18px #731a3829;rotate:-1.2deg;transform-origin:50% -6px}.idea:nth-child(even){rotate:1.4deg}
+.idea:hover,.idea:focus-visible{animation:swing 1.1s ease-in-out}.idea img{display:block;width:100%;height:auto;aspect-ratio:10/7}
+.idea span{display:block;font:400 23px/1.1 var(--display);color:var(--rasp);margin:14px 4px 3px}.idea small{font:700 21px/1.1 var(--hand);color:var(--deep);margin-left:4px}
+.say{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.say h3{font-size:27px;margin-bottom:14px}
+.say button{display:block;width:100%;text-align:left;border:0;background:var(--milk);font:700 28px/1.1 var(--hand);color:var(--rasp);padding:14px 18px;margin-bottom:11px;box-shadow:0 3px 8px #731a3826;transition:transform .15s,background .15s}
+.say button:hover{transform:rotate(-1deg) scale(1.02);background:#fff}
+.printing{--bg:var(--milk);background:var(--milk)}.printing ol{columns:3;column-gap:44px;padding-left:24px;font-size:19px;margin:0 0 30px}.printing li{break-inside:avoid;padding-left:6px}.printing li::marker{font-family:var(--display);color:var(--rasp)}
+#printCard{display:none}
+@media(max-width:1100px){.ideas{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.say{grid-template-columns:1fr;gap:20px}.printing ol{columns:1}.printing li{margin-bottom:10px}.maker .section-heading>p{margin-top:22px;max-width:none}}
+@media(max-width:600px){.ideas{gap:22px 12px}.idea{padding:8px 8px 12px}.idea span{font-size:18px}.idea small{font-size:18px}}
+@media print{@page{margin:12mm}body{background:#fff}body>*:not(#printCard){display:none!important}#printCard{display:block;width:178mm;height:auto}}
