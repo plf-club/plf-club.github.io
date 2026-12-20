@@ -4,6 +4,15 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R = '#a6244b', D = '#731a38', H = '#e8568a', P = '#f7a9c4', B = '#fbdbe5', M = '#fff9f3', G = '#e2b04f', L = '#6f8f55';
 
+/* ---------- 0. Compteur de visites GoatCounter (sans cookies) ----------
+   Compte les pages vues, plus quatre actions : épingle d'origine (?pin=02), téléchargement du pack, carte enregistrée, carte imprimée. */
+const tally = name => { let n = 0; const go = () => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: name, title: name, event: true }); else if (n++ < 40) setTimeout(go, 250); }; go(); };
+if (location.hostname === 'plf-club.github.io') {
+  const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://plf-club.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.head.append(s);
+  const pin = new URLSearchParams(location.search).get('pin'); if (/^\d{2}$/.test(pin || '')) tally('pin-' + pin);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-dl],#cardSave,#cardPrint'); if (b) tally(b.dataset.dl ? 'download-pack-' + b.dataset.dl : b.id === 'cardSave' ? 'save-card' : 'print-card'); });
+}
+
 /* ---------- 1. Stickers en feutrine ----------
    cut = silhouette (sert au contour blanc découpé), art = dessin. */
 const st = (d, c = M, w = 1.6) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="3.4 3.4"/>`;
