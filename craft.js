@@ -199,15 +199,19 @@ function dust(tints, n, seed) { // semis régulier d'un modèle : toujours le m�
 }
 const s4 = (...a) => a.map(([k, x, y, r, s]) => ({ k, x, y, a: r, s }));
 const PRESETS = {
+  lovely: () => ['gingham', "You're so lovely", [dust(JARS.gold, 150, 11), ...s4(['bow', 600, 165, -.05, 280], ['cherry', 215, 625, -.18, 240], ['daisy', 215, 215, -.12, 190], ['heart', 1000, 215, .18, 190], ['berry', 1000, 630, .14, 220])]],
+  birthday: () => ['dots', 'Happy birthday, cutie', [dust(JARS.gold, 260, 17), ...s4(['cupcake', 600, 160, 0, 290], ['star', 225, 215, -.2, 190], ['star', 975, 215, .2, 190], ['bow', 215, 635, -.14, 230], ['cherry', 985, 630, .14, 235])]],
+  thanks: () => ['milk', 'Thank you so much', [dust(JARS.pink, 220, 29), ...s4(['letter', 600, 165, -.05, 270], ['daisy', 215, 220, -.14, 220], ['daisy', 985, 635, .14, 230], ['rose', 210, 610, -.2, 260], ['heart', 985, 220, .18, 190])]],
+  bestie: () => ['stripes', 'Best friend, best heart', [dust(JARS.rasp, 190, 37), ...s4(['teddy', 450, 165, -.1, 260], ['teddy', 750, 165, .1, 260], ['cherry', 205, 630, -.14, 235], ['bow', 995, 635, .12, 235])]],
   sweetheart: () => ['hearts', 'Be my Valentine?', [dust(JARS.gold, 260, 7), ...s4(['arrow', 600, 165, -.04, 270], ['rose', 200, 600, -.22, 270], ['candy', 1010, 230, .18, 200], ['letter', 985, 655, .12, 220], ['heart', 215, 215, -.2, 170])]],
   galentine: () => ['stripes', 'Galentine, obviously', [dust(JARS.rasp, 200, 21), ...s4(['bow', 600, 165, .04, 280], ['cupcake', 205, 620, -.14, 250], ['cherry', 1000, 630, .16, 240], ['daisy', 210, 215, -.1, 190], ['candy', 1000, 215, .18, 190])]],
   teddy: () => ['redgingham', 'Thanks for being you', [dust(JARS.gold, 160, 5), ...s4(['teddy', 600, 175, 0, 300], ['heart', 215, 230, -.22, 200], ['heart', 985, 230, .22, 200], ['daisy', 225, 640, -.1, 200], ['letter', 975, 650, .14, 230])]],
   chocolate: () => ['raspberry', 'You make life prettier', [dust(JARS.pink, 300, 13), ...s4(['choc', 600, 170, -.05, 290], ['rose', 205, 600, -.24, 270], ['rose', 995, 600, .24, 270], ['star', 225, 210, -.2, 170], ['star', 975, 210, .2, 170])]]
 };
-function load(name) { const [p, m, it] = PRESETS[name](); paper = p; items = it; picked = null; setJar(''); $('#cardText').value = m; document.querySelectorAll('button[data-paper]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.paper === p))); draw(); }
+function load(name) { const [p, m, it] = PRESETS[name](); paper = p; items = it; picked = null; setJar(''); $('#cardText').value = m; document.querySelectorAll('.occasions button').forEach(x => { x.classList.toggle('active', x.dataset.preset === name); x.setAttribute('aria-pressed', String(x.dataset.preset === name)); }); document.querySelectorAll('button[data-paper]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.paper === p))); draw(); }
 PLF.load = load;
 const show = () => { card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => burstAt(card, 50, 420), 500); };
-document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { load(b.dataset.preset); show(); }));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { load(b.dataset.preset); if (b.closest('.occasions')) burstAt(card, 50, 420); else show(); }));
 document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { $('#cardText').value = b.dataset.say; draw(); show(); }));
 if ($('#cardPrint')) $('#cardPrint').addEventListener('click', async () => { const i = $('#printCard'); i.src = big().toDataURL('image/png'); await i.decode(); print(); });
 items = [{ k: 'bow', x: 600, y: 165, a: -.05, s: 270 }, { k: 'cherry', x: 215, y: 620, a: -.18, s: 235 }, { k: 'daisy', x: 1000, y: 240, a: .2, s: 200 }, { k: 'heart', x: 985, y: 640, a: .16, s: 200 }];
